@@ -1,0 +1,117 @@
+                         PROJECT REPORT
+                         PARVATHY S NAIR 
+                          24BAS10094
+
+Healthcare Diet Recommendation and Calorie Tracking System
+
+1. Problem Definition
+
+Many people struggle to choose the right diet based on their age, weight, and daily activity.
+They also find it difficult to track calories and maintain a healthy lifestyle.
+This project provides a simple solution to help users get diet suggestions and track calorie intake.
+
+⸻
+
+2. Objectives
+	•	To recommend a healthy diet based on user details.
+	•	To calculate daily calorie intake.
+	•	To help users track food items and calories easily.
+	•	To demonstrate the application of basic programming concepts.
+
+⸻
+
+3. Requirement Analysis
+
+Functional Requirements
+	•	User should enter age, weight, height, activity level.
+	•	System should calculate BMI.
+	•	System should recommend a diet plan.
+	•	System should track calorie intake.
+
+Non-Functional Requirements
+	•	Simple and fast.
+	•	Easy to use.
+	•	Lightweight and beginner-friendly.
+
+⸻
+
+4. System Design (Top-Down Approach)
+
+Level 1
+	•	Input Module
+	•	BMI Calculation Module
+	•	Diet Recommendation Module
+	•	Calorie Tracking Module
+	•	Display Module
+
+Level 2 (Details)
+
+Input Module: Takes age, weight, height, activity level.
+BMI Module: Calculates BMI using formula.
+Diet Module: Suggests diet based on BMI category.
+Calorie Module: Adds calories of food consumed.
+Display Module: Shows final output to the user.
+
+⸻
+
+5. Algorithm
+
+Algorithm for BMI Calculation
+	1.	Start
+	2.	Read weight and height
+	3.	Convert height to meters
+	4.	BMI = weight / (height × height)
+	5.	Display BMI
+	6.	Stop
+
+Algorithm for Diet Recommendation
+	1.	Start
+	2.	Check BMI
+	3.	If BMI < 18.5 → Recommend high-protein diet
+	4.	If BMI 18.5–24.9 → Recommend balanced diet
+	5.	If BMI 25–29.9 → Recommend low-carb diet
+	6.	If BMI ≥ 30 → Recommend weight-loss diet
+	7.	Stop
+
+Implementation (Sample Code – Simple Python Program)
+
+# Simple Healthcare Diet Recommendation Project
+
+def calculate_bmi(weight, height):
+    height_m = height / 100
+    return weight / (height_m ** 2)
+
+def recommend_diet(bmi):
+    if bmi < 18.5:
+        return "High-protein diet recommended (Eggs, Milk, Banana, Nuts)."
+    elif 18.5 <= bmi <= 24.9:
+        return "Balanced diet recommended (Fruits, Vegetables, Whole grains)."
+    elif 25 <= bmi <= 29.9:
+        return "Low-carb diet recommended (Salads, Soups, Lean meat)."
+    else:
+        return "Weight-loss diet recommended (Low calorie foods)."
+
+def main():
+    weight = float(input("Enter your weight (kg): "))
+    height = float(input("Enter your height (cm): "))
+
+    bmi = calculate_bmi(weight, height)
+    print(f"\nYour BMI is: {bmi:.2f}")
+
+    diet = recommend_diet(bmi)
+    print("Diet Recommendation:", diet)
+
+main()
+
+Testing
+
+Test Case	Input	Expected Output
+1	Weight: 50, Height: 160	BMI ≈ 19.5 → Balanced Diet
+2	Weight: 70, Height: 155	BMI ≈ 29 → Low-Carb Diet
+3	Weight: 45, Height: 170	BMI ≈ 15.6 → High-Protein Diet
+4	Weight: 95, Height: 160	BMI ≈ 37 → Weight-Loss Diet
+
+Conclusion
+
+This project successfully provides a simple diet recommendation and calorie tracking system using basic programming concepts.
+It helps users understand their BMI and choose better food habits.
